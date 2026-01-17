@@ -1,0 +1,190 @@
+/* Home Page Styles */
+
+.home-page {
+    min-height: 100vh;
+    padding: var(--spacing-xl) 0;
+}
+
+/* HERO SECTION */
+
+.home-hero {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    padding: 5rem var(--spacing-md);
+}
+
+.home-hero h1 {
+    margin-bottom: var(--spacing-sm);
+    font-family: var(--font-display);
+
+    /* BIG CINEMATIC TITLE */
+    font-size: clamp(3rem, 7vw, 6rem);
+
+    background: linear-gradient(135deg,
+            var(--color-accent-red) 0%,
+            var(--color-accent-gold) 100%);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: 0 0 60px rgba(210, 10, 10, 0.7);
+    letter-spacing: 2px;
+}
+
+.home-hero p {
+    color: var(--color-text-secondary);
+    max-width: 700px;
+    margin: 0 auto;
+
+    font-size: 1.25rem;
+    line-height: 1.7;
+}
+
+/* FIGHTS GRID */
+
+.fights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    padding-bottom: 6rem;
+    width: 100%;
+}
+
+/* FIGHT CARD */
+
+.fight-card {
+    position: relative;
+    background: var(--color-bg-secondary);
+    border: 2px solid rgba(210, 10, 10, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    transform-style: preserve-3d;
+    box-shadow: var(--shadow-card);
+}
+
+/* Hover Glow Overlay */
+
+.fight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+            rgba(210, 10, 10, 0.15) 0%,
+            transparent 100%);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+    z-index: 1;
+}
+
+.fight-card:hover::before {
+    opacity: 1;
+}
+
+/* CARD IMAGE */
+
+.fight-card-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+/* CARD CONTENT */
+
+.fight-card-content {
+    padding: var(--spacing-md);
+    position: relative;
+    z-index: 2;
+}
+
+/* RANK BADGE */
+
+.fight-card-rank {
+    position: absolute;
+    top: var(--spacing-sm);
+    left: var(--spacing-sm);
+
+    background: var(--color-accent-red);
+    color: var(--color-text-primary);
+
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    z-index: 3;
+
+    box-shadow: 0 0 20px rgba(210, 10, 10, 0.7);
+}
+
+/* TEXT */
+
+.fight-card-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text-primary);
+}
+
+.fight-card-event {
+    color: var(--color-accent-red);
+    font-size: 1rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.fight-card-year {
+    color: var(--color-text-tertiary);
+    font-size: 0.875rem;
+}
+
+/* META INFO */
+
+.fight-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: var(--spacing-sm);
+    padding-top: var(--spacing-sm);
+
+    border-top: 1px solid rgba(210, 10, 10, 0.2);
+}
+
+.fight-card-weight {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+}
+
+.fight-card-cta {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    color: var(--color-accent-red);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .fights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-hero {
+        padding: 3rem var(--spacing-md);
+    }
+
+    .home-hero h1 {
+        font-size: clamp(2.5rem, 10vw, 4rem);
+        letter-spacing: 1px;
+    }
+
+    .home-hero p {
+        font-size: 1.1rem;
+    }
+}
